@@ -85,7 +85,6 @@ yum install -y gdal-bin
 
 Some ports must be opened to expose RER3D-MAP web service:
 ```
-firewall-cmd --permanent --add-port=80/tcp
 firewall-cmd --permanent --add-port=3001/tcp
 firewall-cmd --permanent --add-port=8080/tcp
 firewall-cmd --permanent --add-port=8090/tcp
@@ -97,23 +96,17 @@ firewall-cmd --permanent –-add-port=9000/tcp
 
 ## Installing
 
-To install RER3D-MAP:
+Install RER3D-MAP:
 ```
 npm -g install rer3d-map
 ```
 
-To start RER3D-MAP:
+Set RER3D-MAP autostart (run only at first installation, not in case of update):
 ```
-cd $(npm root -g)
-npm start -- --public
-```
-
-To set RER3D-MAP autostart (run only first time):
-```
-cd $(npm root -g)
+cd $(npm root -g)/rer3d-map
 pm2 startup centos
 su -c "chmod +x /etc/init.d/pm2-init.sh; chkconfig --add pm2-init.sh"
-pm2 start ./node_modules/terriajs-server/lib/app.js --name rer3d -- --config-file devserverconfig.json
+pm2 start ./node_modules/terriajs-server/lib/app.js --name rer3d-map -- --config-file devserverconfig.json
 pm2 save
 ```
 
