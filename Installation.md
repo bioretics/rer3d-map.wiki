@@ -2,8 +2,6 @@
 
 RER3D-MAP runs on Linux and Windows systems.
 
-
-
 Following instruction are for CentOS 7 64bit systems and mast be runned as root (or superuser).
 
 
