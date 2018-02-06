@@ -111,4 +111,4 @@ Funzioni utili al monitoraggio:
  * `pm2 list`
  * `pm2 monit`
  * `pm2 log`
- * `pm2 show rer3d`
+ * `pm2 show rer3d-map`
