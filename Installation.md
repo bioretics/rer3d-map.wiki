@@ -113,4 +113,4 @@ To monitor RER3D-MAP webservice try:
  * `pm2 list`
  * `pm2 monit`
  * `pm2 log`
- * `pm2 show rer3d`
+ * `pm2 show rer3d-map`
