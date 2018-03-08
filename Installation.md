@@ -77,7 +77,8 @@ docker run --restart=always -p 8090:8000 -v /data/tilesets/terrain:/data/tileset
 
 To install GDAL:
 ```
-yum install -y gdal-bin
+yum install -y epel-release
+yum install -y gdal
 ```
 
 
