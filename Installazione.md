@@ -93,12 +93,19 @@ firewall-cmd --permanent –-add-port=9000/tcp
 
 ## Installazione
 
+In caso in **aggiornamento**:
+```
+npm -g remove rer3d-map
+```
+
 Installare RER3D-MAP:
 ```
 npm -g install rer3d-map
+cd $(npm root -g)/rer3d-map
+npm install
 ```
 
-Impostare l'autostart di RER3D-MAP (da eseguire solo alla prima installazione, non agli aggiornamenti):
+Impostare l'autostart di RER3D-MAP (_**da eseguire solo alla prima installazione, non agli aggiornamenti**_):
 ```
 cd $(npm root -g)/rer3d-map
 pm2 startup centos
