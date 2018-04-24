@@ -96,6 +96,7 @@ firewall-cmd --permanent –-add-port=9000/tcp
 ## Installing
 
 If **updating**:
+backup your files (ie. defserverconfig.json or wwwroot/config.json if you modified them);
 ```
 npm -g remove rer3d-map
 ```
