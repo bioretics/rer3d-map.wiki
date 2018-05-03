@@ -100,6 +100,7 @@ If **updating**:
 backup your files (ie. defserverconfig.json or wwwroot/config.json if you modified them);
 
 ```
+pm2 stop rer3d-map
 npm -g remove rer3d-map
 ```
 
