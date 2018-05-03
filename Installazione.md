@@ -99,6 +99,7 @@ fare un backup dei vostri file (es. devserverconfig.json o wwwroot/config.json s
 
 
 ```
+pm2 stop rer3d-map
 npm -g remove rer3d-map
 ```
 
