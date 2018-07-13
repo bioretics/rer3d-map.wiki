@@ -97,7 +97,7 @@ firewall-cmd --permanent –-add-port=9000/tcp
 
 If **updating**:
 
-backup your files (ie. defserverconfig.json or wwwroot/config.json if you modified them);
+backup your files (ie. devserverconfig.json or wwwroot/config.json if you modified them);
 
 ```
 pm2 stop rer3d-map
@@ -110,6 +110,8 @@ npm -g install rer3d-map
 cd $(npm root -g)/rer3d-map
 npm install
 ```
+
+Eventually, you modify custom files (ie devserverconfig.json or wwwroot/config.json).
 
 Set RER3D-MAP autostart (_**run only at first installation, not in case of update**_):
 ```
