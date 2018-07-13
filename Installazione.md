@@ -110,6 +110,8 @@ cd $(npm root -g)/rer3d-map
 npm install
 ```
 
+Riportare eventuali personalizzazioni (es. da devserverconfig.json e wwwroot/config.json) nei nuovi file.
+
 Impostare l'autostart di RER3D-MAP (_**da eseguire solo alla prima installazione, non agli aggiornamenti**_):
 ```
 cd $(npm root -g)/rer3d-map
