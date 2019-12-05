@@ -1,4 +1,4 @@
-# Installazione RER3D-MAP
+# Installazione RER3D-MAP rilasci <= 1.9.4
 
 RER3D-MAP può girare su Linux o Windows.
 
@@ -105,7 +105,7 @@ npm -g remove rer3d-map
 
 Installare RER3D-MAP:
 ```
-npm -g install rer3d-map
+npm -g install rer3d-map@1.9.4
 cd $(npm root -g)/rer3d-map
 npm install
 ```
