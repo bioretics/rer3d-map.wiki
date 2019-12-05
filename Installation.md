@@ -1,13 +1,14 @@
 # RER3D-MAP installation
 
-RER3D-MAP runs on Linux and Windows systems.
+**rer3d-map** runs on Linux and Windows systems.
 
 Following instruction are for CentOS 7 64bit systems and mast be runned as root (or superuser).
 
+If you want install a release <= 1.9.4 please follow [this instructions](https://github.com/bioretics/rer3d-map/wiki/Installation-releases--until-1.9.4).
 
 ## Requirements
 
-Hardware system requirements are:
+Hardware system requirements:
  * 4 CPU
  * 8 GB RAM
  * 100 GB fast storage (ie SSD)
@@ -16,11 +17,11 @@ Hardware system requirements are:
 Terrain model data path is **/data/tilesets/terrain/** (this path can be a link to the real location of data); catalog configuration path is **/data/3d_config/** (this path can be a link to the real location of files).
  
 
-Software system requirements are:
+Software system requirements:
  * C and C++ compliler
  * Git
  * CMake
- * NodeJS
+ * NodeJS 8.16.2
  * Gulp
  * PM2
  * Docker
@@ -43,8 +44,9 @@ yum install -y cmake
 
 To install NodeJS:
 ```
-curl --silent --location https://rpm.nodesource.com/setup_6.x | bash -
-yum install -y nodejs-6.10.0-1nodesource.el7.centos.x86_64
+curl --silent --location https://rpm.nodesource.com/setup_8.x | bash -
+yum clean all
+yum install -y nodejs-8.16.2
 ```
 
 To install Gulp:
@@ -78,17 +80,15 @@ docker run --restart=always -p 8090:8000 -v /data/tilesets/terrain:/data/tileset
 To install GDAL:
 ```
 yum install -y epel-release
+yum clean all
 yum install -y gdal
 ```
 
 
-Some ports must be opened to expose RER3D-MAP web service:
+Some ports must be opened to expose **rer3d-map** web service:
 ```
 firewall-cmd --permanent --add-port=3001/tcp
-firewall-cmd --permanent --add-port=8080/tcp
 firewall-cmd --permanent --add-port=8090/tcp
-firewall-cmd --permanent --add-port=8091/tcp
-firewall-cmd --permanent –-add-port=9000/tcp
 ```
 
 ***
@@ -104,7 +104,7 @@ pm2 stop rer3d-map
 npm -g remove rer3d-map
 ```
 
-Install RER3D-MAP:
+Install **rer3d-map**:
 ```
 npm -g install rer3d-map
 cd $(npm root -g)/rer3d-map
@@ -113,7 +113,7 @@ npm install
 
 Eventually, you modify custom files (ie devserverconfig.json or wwwroot/config.json).
 
-Set RER3D-MAP autostart (_**run only at first installation, not in case of update**_):
+Set **rer3d-map** autostart (_**run only at first installation, not in case of update**_):
 ```
 cd $(npm root -g)/rer3d-map
 pm2 startup centos
@@ -123,7 +123,7 @@ pm2 save
 ```
 
 ## Monitoring
-To monitor RER3D-MAP webservice try:
+To monitor **rer3d-map** webservice try:
  * `pm2 list`
  * `pm2 monit`
  * `pm2 log`
