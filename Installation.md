@@ -42,7 +42,15 @@ To install CMake:
 yum install -y cmake
 ```
 
-To install NodeJS:
+If updating from rer3d-map 1.9.4, please remove old NodeJS versions:
+```
+npm remove -g rer3d-map
+npm remove -g gulp
+npm remove -g pm2
+yum remove nodejs
+rm -rf /etc/yum.repos.d/nodesource-el*
+```
+To install NodeJS 8.16.2:
 ```
 curl --silent --location https://rpm.nodesource.com/setup_8.x | bash -
 yum clean all
@@ -57,6 +65,9 @@ npm install -g gulp
 To install PM2:
 ```
 npm install -g pm2
+pm2 startup centos
+su -c "chmod +x /etc/init.d/pm2-init.sh; chkconfig --add pm2-init.sh"
+
 ```
 
 To install Docker:
@@ -100,27 +111,21 @@ If **updating**:
 backup your files (ie. devserverconfig.json or wwwroot/config.json if you modified them);
 
 ```
-pm2 stop rer3d-map
-npm -g remove rer3d-map
+pm2 delete rer3d-map
+npm remove -g rer3d-map
 ```
 
 Install **rer3d-map**:
 ```
-npm -g install rer3d-map
+npm install -g rer3d-map
 cd $(npm root -g)/rer3d-map
 npm install
-```
-
-Eventually, you modify custom files (ie devserverconfig.json or wwwroot/config.json).
-
-Set **rer3d-map** autostart (_**run only at first installation, not in case of update**_):
-```
-cd $(npm root -g)/rer3d-map
-pm2 startup centos
-su -c "chmod +x /etc/init.d/pm2-init.sh; chkconfig --add pm2-init.sh"
-pm2 start ./node_modules/terriajs-server/lib/app.js --name rer3d-map -- --config-file devserverconfig.json
+npm start
 pm2 save
 ```
+
+Eventually, you can modify custom files (ie devserverconfig.json or wwwroot/config.json).
+
 
 ## Monitoring
 To monitor **rer3d-map** webservice try:
