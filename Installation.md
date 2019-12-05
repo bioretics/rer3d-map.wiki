@@ -42,14 +42,6 @@ To install CMake:
 yum install -y cmake
 ```
 
-If updating from rer3d-map 1.9.4, please remove old NodeJS versions:
-```
-npm remove -g rer3d-map
-npm remove -g gulp
-npm remove -g pm2
-yum remove nodejs
-rm -rf /etc/yum.repos.d/nodesource-el*
-```
 To install NodeJS 8.16.2:
 ```
 curl --silent --location https://rpm.nodesource.com/setup_8.x | bash -
@@ -104,18 +96,7 @@ firewall-cmd --permanent --add-port=8090/tcp
 
 ***
 
-## Installing
-
-If **updating**:
-
-backup your files (ie. devserverconfig.json or wwwroot/config.json if you modified them);
-
-```
-pm2 delete rer3d-map
-npm remove -g rer3d-map
-```
-
-Install **rer3d-map**:
+## Installing rer3d-map
 ```
 npm install -g rer3d-map
 cd $(npm root -g)/rer3d-map
@@ -124,12 +105,5 @@ npm start
 pm2 save
 ```
 
-Eventually, you can modify custom files (ie devserverconfig.json or wwwroot/config.json).
+Eventually update custom files (ie devserverconfig.json or wwwroot/config.json).
 
-
-## Monitoring
-To monitor **rer3d-map** webservice try:
- * `pm2 list`
- * `pm2 monit`
- * `pm2 log`
- * `pm2 show rer3d-map`
