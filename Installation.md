@@ -4,7 +4,6 @@
 
 Following instruction are for CentOS 7 64bit systems and mast be runned as root (or superuser).
 
-If you want install a release <= 1.9.4 please follow [this instructions](https://github.com/bioretics/rer3d-map/wiki/Installation-releases--until-1.9.4).
 
 ## Requirements
 
@@ -21,7 +20,7 @@ Software system requirements:
  * C and C++ compliler
  * Git
  * CMake
- * NodeJS 8.16.2
+ * NodeJS 10
  * Gulp
  * PM2
  * Docker
@@ -42,11 +41,11 @@ To install CMake:
 yum install -y cmake
 ```
 
-To install NodeJS 8.16.2:
+To install NodeJS 10:
 ```
-curl --silent --location https://rpm.nodesource.com/setup_8.x | bash -
+curl --silent --location https://rpm.nodesource.com/setup_10.x | bash -
 yum clean all
-yum install -y nodejs-8.16.2
+yum install -y nodejs-10.23.1
 ```
 
 To install Gulp:
@@ -62,7 +61,7 @@ su -c "chmod +x /etc/init.d/pm2-init.sh; chkconfig --add pm2-init.sh"
 
 ```
 
-To install Docker:
+To install Docker (only if you have to host terrain model server):
 ```
 tee /etc/yum.repos.d/docker.repo <<-'EOF'
 [dockerrepo]
