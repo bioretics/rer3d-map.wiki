@@ -30,12 +30,12 @@ Defines classes of appearance properties for features label, related to zoom lev
 Property | Type | Description
 -------- | ---- | -----------
 classPerLevel | number or array | In case of number it rapresents index of the only class used for all labels; in case of array it rapresents index of classes used for label of each zoom level (one array element ofr each zoom level between levelMin and levelMax).
-classes | array | 
+classes | array | Array of label style classes. For each class you can set show, displayDistanceMax, font, fillColor, backgroundColor.
 
 ### icons
 Defines classes of appearance properties for features icon, related to a feature field.
 Property | Type | Description
 -------- | ---- | -----------
-field | string | 
-classes | object | 
+field | string | Name of the layer field to use to assign a class to a feature (ie "_ID_DOMINIO_").
+classes | object | Dictionary of icon style classes: key are _field_ values, for each class you can set icon dimension with `"marker-size"` (`"small"`, `"medium"` or `"large"`), symbol with `"marker-symbol"` (from [Maki set](https://labs.mapbox.com/maki-icons/)) and color with `"marker-color"` (textual or hex).
 
