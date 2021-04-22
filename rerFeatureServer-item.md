@@ -13,7 +13,7 @@ levelMax | number | 16 | Max features zoom level.
 levelMin | number | 7 | Min features zoom level.
 lowPitchAngle | number | 30 | Define upper bound of lowPitch range (lower bound is veryLowPitchAngle), in degrees.
 veryLowPitchAngle | number | 15 | Define uppre bound of veryLowPitchAngle range (lower bound is 0), in degrees.
-distanceFilter | object | undefined | Instance of **distanceFilder** (see below), defines feature distance filter.
+distanceFilter | object | undefined | Instance of **distanceFilter** (see below), defines feature distance filter.
 labels | object | all labels use `{ show: true, font: “16px Titillium Web”, fillColor: “white”, backgroundColor: “transparent” }` | Instance of **labels** (see below), defines labels policy of displayed features.
 icons | object | all icons use `{"marker-size": "large", "marker-symbol": "marker", "marker-color": "blue"}` | Instance of **icons** (see below), defines features icon.
 
@@ -21,21 +21,186 @@ icons | object | all icons use `{"marker-size": "large", "marker-symbol": "marke
 Defines the visibility policy for the features of the layer.
 Property | Type | Description
 -------- | ---- | -----------
-hideFeaturesOnVeryLowPitch | bool | If true, with veryLowPitch hide features.
+hideFeaturesOnVeryLowPitch | bool | If true, when pitch angle of camera is less than _veryLowPitch_, hide all features.
 nearestPerLevel | object | Defines features filter by distance order for each zoom level.
+.  nearestPerLevel["isEnabled"] | bool | 
+.  nearestPerLevel["nearest"] | array | 
 displayDistanceMaxPerLevel | object | Defines features filter by distance for each zoom level.
 
 ### labels
 Defines classes of appearance properties for features label, related to zoom level.
 Property | Type | Description
 -------- | ---- | -----------
-classPerLevel | number or array | In case of number it rapresents index of the only class used for all labels; in case of array it rapresents index of classes used for label of each zoom level (one array element ofr each zoom level between levelMin and levelMax).
-classes | array | Array of label style classes. For each class you can set show, displayDistanceMax, font, fillColor, backgroundColor.
+classPerLevel | number or array | In case of number it rapresents index of the **only** class used for all labels; in case of array it rapresents index of classes used for label of each zoom level (one array element for each zoom level between levelMin and levelMax).
+classes | array | Array of objects, each object is a label style class. For each class you can set:<br>* visibility of this class features with `show` (true or false),<br>* threshold distance beyond which a feature is hided with `displayDistanceMax` (meters),<br>* text font with `font` (dimension in pixel and font name, ie _"16px Titillium Web"_),<br>* text color with `fillColor` (textual or hex),<br>* background color with `backgroundColor` (textual or hex).
 
 ### icons
 Defines classes of appearance properties for features icon, related to a feature field.
 Property | Type | Description
 -------- | ---- | -----------
 field | string | Name of the layer field to use to assign a class to a feature (ie "_ID_DOMINIO_").
-classes | object | Dictionary of icon style classes: key are _field_ values, for each class you can set icon dimension with `"marker-size"` (`"small"`, `"medium"` or `"large"`), symbol with `"marker-symbol"` (from [Maki set](https://labs.mapbox.com/maki-icons/)) and color with `"marker-color"` (textual or hex).
+classes | object | Dictionary of icon style classes: key are _field_ values, for each class you can set:<br>* icon dimension with `"marker-size"` (`"small"`, `"medium"` or `"large"`),<br>* symbol with `"marker-symbol"` (from [Maki set](https://labs.mapbox.com/maki-icons/)),<br>* color with `"marker-color"` (textual or hex).
 
+
+***
+
+## Example
+
+```
+            {
+              "name": "POI",
+              "type": "rer-featureServer",
+              "url": "",
+              "isEnabled": true,
+              "isShown": true,
+              "cacheFeatures": true,
+              "levelMax": 16,
+              "levelMin": 7,
+              "lowPitchAngle": 30,
+              "veryLowPitchAngle": 15,
+              "distanceFilter": {
+                "hideFeaturesOnVeryLowPitch": false,
+                "nearestPerLevel": {
+                  "isEnabled": false,
+                  "nearest": [
+                    5,
+                    5,
+                    5,
+                    10,
+                    10,
+                    10,
+                    20,
+                    20,
+                    1,
+                    5
+                ]},
+                "displayDistanceMaxPerLevel": {
+                  "isEnabled": true,
+                  "distances": [
+                    50000,
+                    40000,
+                    32000,
+                    25000,
+                    19000,
+                    14000,
+                    10000,
+                    7000,
+                    5000,
+                    4000
+                  ],
+                  "veryLowPitchDistances": [
+                    30000,
+                    28000,
+                    25000,
+                    19000,
+                    14000,
+                    10000,
+                    7000,
+                    5000,
+                    4000,
+                    3000
+                ]}
+              },
+              "labels": {
+                "classPerLevel": 0,
+                "classes": [
+                  {},
+                  {
+                    "font": "16px Titillium Web",
+                    "fillColor": "red",
+                    "backgroundColor": "transparent",
+                    "displayDistanceMax": 0
+                  }
+                ]
+              },
+              "icons": {
+                "field": "ID_DOMINIO",
+                "classes": {
+                  "1": {
+                    "marker-symbol": "village"
+                  },
+                  "2": {
+                    "marker-symbol": "village"
+                  },
+                  "3": {
+                    "marker-symbol": "industrial"
+                  },
+                  "4": {
+                    "marker-symbol": "village",
+                    "marker-color": "#ff0"
+                  },
+                  "5": {
+                    "marker-symbol": "village",
+                    "marker-color": "#333"
+                  },
+                  "6": {
+                    "marker-symbol": "village",
+                    "marker-color": "#fff"
+                  },
+                  "7": {
+                    "marker-symbol": "square"
+                  },
+                  "8": {
+                    "marker-symbol": "cross"
+                  },
+                  "9": {
+                    "marker-symbol": "mountain"
+                  },
+                  "10": {
+                    "marker-symbol": "triangle"
+                  },
+                  "11": {
+                    "marker-symbol": "triangle-stroked"
+                  },
+                  "12": {
+                    "marker-symbol": "marker"
+                  },
+                  "13": {
+                    "marker-symbol": "water"
+                  },
+                  "14": {
+                    "marker-symbol": "water"
+                  },
+                  "15": {
+                    "marker-symbol": "marker"
+                  },
+                  "16": {
+                    "marker-symbol": "water"
+                  },
+                  "17": {
+                    "marker-symbol": "water"
+                  },
+                  "18": {
+                    "marker-symbol": "water"
+                  },
+                  "19": {
+                    "marker-symbol": "marker"
+                  },
+                  "20": {
+                    "marker-symbol": "marker"
+                  },
+                  "21": {
+                    "marker-symbol": "marker"
+                  },
+                  "22": {
+                    "marker-symbol": "marker"
+                  },
+                  "23": {
+                    "marker-symbol": "water"
+                  },
+                  "24": {
+                    "marker-symbol": "marker"
+                  },
+                  "601": {
+                    "marker-symbol": "town"
+                  },
+                  "602": {
+                    "marker-symbol": "city"
+                  },
+                  "603": {
+                    "marker-symbol": "city"
+                  }
+                }
+              }
+            }
+```
