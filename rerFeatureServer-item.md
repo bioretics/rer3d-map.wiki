@@ -17,24 +17,34 @@ distanceFilter | object | undefined | Instance of **distanceFilter** (see below)
 labels | object | all labels use `{ show: true, font: “16px Titillium Web”, fillColor: “white”, backgroundColor: “transparent” }` | Instance of **labels** (see below), defines labels policy of displayed features.
 icons | object | all icons use `{"marker-size": "large", "marker-symbol": "marker", "marker-color": "blue"}` | Instance of **icons** (see below), defines features icon.
 
-### distanceFilter
+## distanceFilter
 Defines the visibility policy for the features of the layer.
 Property | Type | Description
 -------- | ---- | -----------
 hideFeaturesOnVeryLowPitch | bool | If true, when pitch angle of camera is less than _veryLowPitch_, hide all features.
-nearestPerLevel | object | Defines features filter by distance order for each zoom level.
-.  nearestPerLevel["isEnabled"] | bool | 
-.  nearestPerLevel["nearest"] | array | 
-displayDistanceMaxPerLevel | object | Defines features filter by distance for each zoom level.
+nearestPerLevel | object | Defines features filter by closeness for each zoom level: features are sorted by distance from observer, only the _N_ closest features are shown (see below).
+displayDistanceMaxPerLevel | object | Defines features filter by distance for each zoom level: a feature is shown only if its distance from the observer is less than filter value of its level (see below).
 
-### labels
+### nearestPerLevel
+Property | Type | Description
+-------- | ---- | -----------
+isEnabled | bool | Enable/disable the filter.
+nearest | array | Array of integer with an element for each zoom level between levelMin and levelMax; the element value represents the number of features shown at the specific zoom level (_N_ closest features).
+
+### displayDistanceMaxPerLevel
+Property | Type | Description
+-------- | ---- | -----------
+isEnabled | bool | Enable/disable the filter.
+distances | array | Array of integer with  an element for each zoom level between levelMin and levelMax; if the distance between a feature and the observer is greater then the element value, that features is hided.
+
+## labels
 Defines classes of appearance properties for features label, related to zoom level.
 Property | Type | Description
 -------- | ---- | -----------
 classPerLevel | number or array | In case of number it rapresents index of the **only** class used for all labels; in case of array it rapresents index of classes used for label of each zoom level (one array element for each zoom level between levelMin and levelMax).
 classes | array | Array of objects, each object is a label style class. For each class you can set:<br>* visibility of this class features with `show` (true or false),<br>* threshold distance beyond which a feature is hided with `displayDistanceMax` (meters),<br>* text font with `font` (dimension in pixel and font name, ie _"16px Titillium Web"_),<br>* text color with `fillColor` (textual or hex),<br>* background color with `backgroundColor` (textual or hex).
 
-### icons
+## icons
 Defines classes of appearance properties for features icon, related to a feature field.
 Property | Type | Description
 -------- | ---- | -----------
