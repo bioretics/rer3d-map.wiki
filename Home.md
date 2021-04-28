@@ -6,5 +6,5 @@ Here you find instructions to install or update **rer3d-map**:
 * [monitoring](https://github.com/bioretics/rer3d-map/wiki/Monitoring)
 
 **rer3d-map** custom features configuration:
-* [rerFeatureServer](https://github.com/bioretics/rer3d-map/wiki/rer-featureServer-item)
+* [rerFeatureServer](https://github.com/bioretics/rer3d-map/wiki/rerFeatureServer-item)
 * config.json
