@@ -38,16 +38,16 @@ In the following example the _nearestPerLevel_ filter is enabled on a layer with
 "nearestPerLevel": {
   "isEnabled": false,
   "nearest": [
-    5,  // Show only the 5 closest features with LEVEL_ID = 7 (levelMin)
-    5,  // Show only the 5 closest features with LEVEL_ID = 8
-    5,  // Show only the 5 closest features with LEVEL_ID = 9
-    10, // Show only the 10 closest features with LEVEL_ID = 10
-    10, // Show only the 10 closest features with LEVEL_ID = 11
-    10, // Show only the 10 closest features with LEVEL_ID = 12
-    20, // Show only the 20 closest features with LEVEL_ID = 13
-    20, // Show only the 20 closest features with LEVEL_ID = 14
-    1,  // Show only the 1 closest features with LEVEL_ID = 15
-    5   // Show only the 5 closest features with LEVEL_ID = 16 (levelMax)
+    5,  // Shows only the 5 closest features with LEVEL_ID = 7 (levelMin)
+    5,  // Shows only the 5 closest features with LEVEL_ID = 8
+    5,  // Shows only the 5 closest features with LEVEL_ID = 9
+    10, // Shows only the 10 closest features with LEVEL_ID = 10
+    10, // Shows only the 10 closest features with LEVEL_ID = 11
+    10, // Shows only the 10 closest features with LEVEL_ID = 12
+    20, // Shows only the 20 closest features with LEVEL_ID = 13
+    20, // Shows only the 20 closest features with LEVEL_ID = 14
+    1,  // Shows only the 1 closest features with LEVEL_ID = 15
+    5   // Shows only the 5 closest features with LEVEL_ID = 16 (levelMax)
 ]},
 ```
 
@@ -58,21 +58,21 @@ Property | Type | Description
 isEnabled | bool | Enable/disable the filter.
 distances | array | Array of integer with  an element for each zoom level between levelMin and levelMax; if the distance between a feature and the observer is greater then the element value, that features is hided.
 
-In the following example 
+In the following example the _displayDistanceMaxPerLevel_ filter is enabled on a layer with 10 zoom levels (from 7 to 16) with features. Values of _distances_ array indicates the distance threshold for each _LEVEL_ID_ values. Are displayed only features whose distance from the point in the middle of the screen is less than level threshold.
 ```
  "displayDistanceMaxPerLevel": {
   "isEnabled": true,
   "distances": [
-    50000,
-    40000,
-    32000,
-    25000,
-    19000,
-    14000,
-    10000,
-    7000,
-    5000,
-    4000
+    50000, // Shows features with LEVEL_ID = 7 (levelMin) only if distance is less than 50000m
+    40000, // Shows features with LEVEL_ID = 8 only if distance is less than 40000m
+    32000, // Shows features with LEVEL_ID = 9 only if distance is less than 32000m
+    25000, // Shows features with LEVEL_ID = 10 only if distance is less than 25000m
+    19000, // Shows features with LEVEL_ID = 11 only if distance is less than 19000m
+    14000, // Shows features with LEVEL_ID = 12 only if distance is less than 14000m
+    10000, // Shows features with LEVEL_ID = 13 only if distance is less than 10000m
+    7000,  // Shows features with LEVEL_ID = 14 only if distance is less than 7000m
+    5000,  // Shows features with LEVEL_ID = 15 only if distance is less than 5000m
+    4000   // Shows features with LEVEL_ID = 16 (levelMax) only if distance is less than 4000m
 ]},
 ```
 
