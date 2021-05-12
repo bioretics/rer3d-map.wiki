@@ -2,6 +2,8 @@ A CatalogItem representing a layer from a custom Regione Emilia-Romagna server, 
 
 This item borns to allow a more customizable use of billboards.
 
+"_LEVEL_ID_" feature property is the minimum zoom level from which the feature is visibile.
+
 It can be used in catalog definition.
 
 This item has all properties of a [ArcGIS FeatureServer](https://docs.terria.io/guide/connecting-to-data/catalog-type-details/esri-featureserver/) and some others described below.
@@ -29,13 +31,50 @@ displayDistanceMaxPerLevel | object | Defines features filter by distance for ea
 Property | Type | Description
 -------- | ---- | -----------
 isEnabled | bool | Enable/disable the filter.
-nearest | array | Array of integer with an element for each zoom level between levelMin and levelMax; the element value represents the number of features shown at the specific zoom level (_N_ closest features).
+nearest | array | Array of integer with an element for each zoom level between levelMin and levelMax; the element value represents the number of features shown at the specific _LEVEL_ID_ (_N_ closest features).
+
+In the following example the _nearestPerLevel_ filter is enabled on a layer with 10 zoom levels (from 7 to 16) with features. Values of _nearest_ array indicates how many features are visible for each _LEVEL_ID_ values. Features visible are the _N_ features closest to the point in the middle of the screen. So at zoom level 7 are displayed 5 features, at zoom level 8 are displayed 10 features (5 + 5), at zoom level 9 are displayed 15 features (5 + 5 + 5), at zoom level 10 are displayed 25 features (5 + 5 + 5 + 10), and so on.
+```
+"nearestPerLevel": {
+  "isEnabled": false,
+  "nearest": [
+    5,  // Show only the 5 closest features with LEVEL_ID = 7 (levelMin)
+    5,  // Show only the 5 closest features with LEVEL_ID = 8
+    5,  // Show only the 5 closest features with LEVEL_ID = 9
+    10, // Show only the 10 closest features with LEVEL_ID = 10
+    10, // Show only the 10 closest features with LEVEL_ID = 11
+    10, // Show only the 10 closest features with LEVEL_ID = 12
+    20, // Show only the 20 closest features with LEVEL_ID = 13
+    20, // Show only the 20 closest features with LEVEL_ID = 14
+    1,  // Show only the 1 closest features with LEVEL_ID = 15
+    5   // Show only the 5 closest features with LEVEL_ID = 16 (levelMax)
+]},
+```
+
 
 ### displayDistanceMaxPerLevel
 Property | Type | Description
 -------- | ---- | -----------
 isEnabled | bool | Enable/disable the filter.
 distances | array | Array of integer with  an element for each zoom level between levelMin and levelMax; if the distance between a feature and the observer is greater then the element value, that features is hided.
+
+In the following example 
+```
+ "displayDistanceMaxPerLevel": {
+  "isEnabled": true,
+  "distances": [
+    50000,
+    40000,
+    32000,
+    25000,
+    19000,
+    14000,
+    10000,
+    7000,
+    5000,
+    4000
+]},
+```
 
 ## labels
 Defines classes of appearance properties for features label, related to zoom level.
@@ -54,7 +93,7 @@ classes | object | Dictionary of icon style classes: key are _field_ values, for
 
 ***
 
-## Example
+## Full example
 
 ```
             {
