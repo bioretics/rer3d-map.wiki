@@ -82,7 +82,7 @@ Time	                     Capacity	Power
 2015-10-19T06:40:00+1000	0.4	0.3
 2015-10-19T07:45:00+1000	0.1	0.1
 ```
-![CSV chart](.)
+![CSV chart](https://github.com/bioretics/rer3d-map/blob/db9cb62cc9a190beefb977b46ce62c461d3841f0/wwwroot/help/img/chart_01.jpg)
 
 
 ### Timeseries
@@ -122,4 +122,4 @@ Date	                Lat	Lon	        Magn	Hydrophones
 03/09/1991 15:27:56	44.196	-130.162	220.49	5
 03/09/1991 19:10:14	43.457	-128.584	224.63	3
 ```
-![CSV with time](.)
+![CSV with time](https://github.com/bioretics/rer3d-map/blob/db9cb62cc9a190beefb977b46ce62c461d3841f0/wwwroot/help/img/timeseries_01.jpg)
