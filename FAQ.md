@@ -1,12 +1,59 @@
 # FAQ rer3d-map v8
 
 ## Dove trovo la documentazione sugli stili dei layers per il catalogo?
-Ogni tipo di layer segue regole differenti per la definizione degli stili. Le chiavi di queste regole sono descritte nella documentazione di ogni tipo di layer: https://docs.terria.io/guide/connecting-to-data/catalog-items/
-* GeoJSON: https://docs.terria.io/guide/connecting-to-data/catalog-type-details/geojson/
-* Gpx: https://docs.terria.io/guide/connecting-to-data/catalog-type-details/gpx/
-* Csv: https://docs.terria.io/guide/connecting-to-data/catalog-type-details/csv/
-* ESRI Feature Server: https://docs.terria.io/guide/connecting-to-data/catalog-type-details/esri-featureserver/
-* Kml/Kmz: lo stile non è modificabile via catalogo
+Ogni tipo di layer può seguire regole differenti per la definizione degli stili. Le chiavi di queste regole sono descritte nella documentazione di ogni tipo di layer:
+https://docs.terria.io/guide/connecting-to-data/catalog-items/
+
+### StyleTraits
+* definisce regole valide per tutti gli elementi del layer
+* le regole seguono [simplestyle-spec](https://github.com/mapbox/simplestyle-spec/tree/master/1.1.0)
+* usa le primitive di disegno di Cesium
+* supportato da GeoJSON, Gpx, WFS, Esri Feature Server
+
+### PerPropertyGeoJsonStyleTraits
+* permette di definire molteplici `StyleTraits` da applicare agli elementi a seconda che le loro proprietà matchino o meno certi valori
+* può essere usato insieme a `StyleTraits`
+* supportato da GeoJSON, Gpx, WFS, Esri Feature Server
+
+### TableStyleTraits
+* 
+
+
+### GeoJSON
+https://docs.terria.io/guide/connecting-to-data/catalog-type-details/geojson/
+
+Supporta diverse modalità di stilizzazione:
+* StyleTraits = 
+* PerPropertyGeoJsonStyleTraits = 
+* TableStyleTraits = 
+
+### Gpx
+https://docs.terria.io/guide/connecting-to-data/catalog-type-details/gpx/
+
+Vedi GeoJSON.
+
+### Csv
+https://docs.terria.io/guide/connecting-to-data/catalog-type-details/csv/
+
+### Shapefile
+https://docs.terria.io/guide/connecting-to-data/catalog-type-details/shp/
+
+Vedi GeoJSON.
+
+### ESRI Feature Server
+https://docs.terria.io/guide/connecting-to-data/catalog-type-details/esri-featureserver/
+
+Vedi GeoJSON.
+
+### WFS
+https://docs.terria.io/guide/connecting-to-data/catalog-type-details/wfs/
+
+Vedi GeoJSON.
+
+### Kml/Kmz
+https://docs.terria.io/guide/connecting-to-data/catalog-type-details/kml/
+
+Lo stile non è modificabile via catalogo
 
 ## Come inserisco la apikey per le mappe OSM Thunderforest?
 Al momento la v8 non permette l'uso delle apikey.
