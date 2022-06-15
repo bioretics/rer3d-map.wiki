@@ -12,48 +12,27 @@ https://docs.terria.io/guide/connecting-to-data/catalog-items/
 
 ### PerPropertyGeoJsonStyleTraits
 * permette di definire molteplici `StyleTraits` da applicare agli elementi a seconda che le loro proprietà matchino o meno certi valori
-* può essere usato insieme a `StyleTraits`
+* può essere usato insieme a `StyleTraits` (in questo caso `StyleTraits` diventa il default usato per gli elementi le cui proprietà non matchano nessuna regola di `PerPropertyGeoJsonStyleTraits`)
 * supportato da GeoJSON, Gpx, WFS, Esri Feature Server
 
 ### TableStyleTraits
-* 
-
-
-### GeoJSON
-https://docs.terria.io/guide/connecting-to-data/catalog-type-details/geojson/
-
-Supporta diverse modalità di stilizzazione:
-* StyleTraits = 
-* PerPropertyGeoJsonStyleTraits = 
-* TableStyleTraits = 
-
-### Gpx
-https://docs.terria.io/guide/connecting-to-data/catalog-type-details/gpx/
-
-Vedi GeoJSON.
-
-### Csv
-https://docs.terria.io/guide/connecting-to-data/catalog-type-details/csv/
-
-### Shapefile
-https://docs.terria.io/guide/connecting-to-data/catalog-type-details/shp/
-
-Vedi GeoJSON.
-
-### ESRI Feature Server
-https://docs.terria.io/guide/connecting-to-data/catalog-type-details/esri-featureserver/
-
-Vedi GeoJSON.
-
-### WFS
-https://docs.terria.io/guide/connecting-to-data/catalog-type-details/wfs/
-
-Vedi GeoJSON.
+* usa MVT/protomaps
+* https://github.com/nf-s/protomaps.js/blob/694beec8460fffd057051e6d310cb8de32f3731d/src/compat/json_style.ts#L172
+* https://docs.terria.io/guide/connecting-to-data/customizing-data-appearance/tabular-data/
+* supportato da GeoJSON, Gpx, WFS, Esri Feature Server, Csv, Sdmx, MapboxVectorStyle
 
 ### Kml/Kmz
-https://docs.terria.io/guide/connecting-to-data/catalog-type-details/kml/
+* https://docs.terria.io/guide/connecting-to-data/catalog-type-details/kml/
+* lo stile non è modificabile via catalogo
 
-Lo stile non è modificabile via catalogo
+### drawingInfo
+* https://developers.arcgis.com/web-map-specification/objects/drawingInfo/
+* definisce lato server come dovranno essere renderizzati gli elementi
+* supportato da Esri Feature Server
+
+### 3d-tiles
+* https://github.com/CesiumGS/3d-tiles/tree/main/specification/Styling
+* supportato da 3d-tiles
 
 ## Come inserisco la apikey per le mappe OSM Thunderforest?
 Al momento la v8 non permette l'uso delle apikey.
@@ -62,16 +41,70 @@ Al momento la v8 non permette l'uso delle apikey.
 Se il toponimo selezionato corrisponde ad un oggetto puntuale la camera si avvicinerà maggiormente al suolo, se invece si tratta di un oggetto lineare rimarrà ad una maggiore distanza.
 
 ## Nel passaggio da v7 a v8 cosa succede ai link salvati e ai file .geo3?
+Dovrebbero comunque funzionare ma dando all'utente una serie di messaggi di errore. Appena fatto e controllato sarebbe opportuno rigenerare o risalvare con v8.
+
 ## Che dimensione devono avere i loghi della Regione? E da dove vengono impostati nel portale?
-## ESRI drawingInfo ?!
-## Link elementi catalogo con campo id
-## Il catalogo è inviato compresso? Quanto pesa?
-## Come configurare attribution delle mappe base? E gli altri attribuzioni, scarico, ecc (link in basso nella mappa)??
+* logo grande = 340x60
+* logo piccolo = 50x40
+
+## Come si crea il link ad un elemento del catalogo?
+Il link ad un elemento di catalogo si realizza aggiungendo, in qualsiasi posizione del catalogo, in sua vece un elemento contenente solo l'`id` dell'elemento desiderato.
+
+Se ad esempio si ha un elemento del genere
+
+    {
+      "id": "c3f6ik",
+      "name": "PalazzoAccursio",
+      "type": "3d-tiles",
+      "ionAccessToken": "...",
+      "ionAssetId": ...
+    }
+
+si potrà inserie un link in qualsiasi altro punto del catalogo con
+
+    {
+      "id": "c3f6ik"
+    }
+
+`localId` è un identificativo che, al contrario di `id` non genera link.
+
+## Il catalogo è inviato compresso?
+Si
+
+## Come configurare le attribuzioni delle mappe base? 
+Nel catalogo (in questo caso nel catalogo delle _basemaps_), tramite la chiave `attribution`, come per qualsiasi layer.
+
+## Come configurare gli altri link di _scarico_, in basso a sinistra nella mappa
+Quei link puntano alla pagina `About.html` quindi il testo opportuno va inserito in essa.
+
 ## Perchè WMS Agenzia delle Entrate non va?
-## Traduzioni interfaccia?
-## Traduzioni help e guida?
-## Documentazione Planetek per aprire portale in determinate occasioni?!
-## Documentazione aggiornamento catalogo da v7 a v8??
-## Requisiti edifici per estrusione 3D?
-## Requisiti edifici blender per 3D?
-## Script conversione edifici?
+Perchè non supporta un sistema di riferimento delle coordinate compatibile (es. EPSG:4326)
+
+## Dove si trova la traduzione dell'interfaccia?
+In `wwwroot/languages/it/translation.json`
+Vedi anche https://docs.terria.io/guide/customizing/client-side-config/#languageconfiguration
+
+## Dove si trova la traduzione di Help e Guida?
+In `wwwroot/languages/it/languageOverrides.json`
+
+## Dove trovo la documentazione su come controllare il portale tramite URL (es. per visualizzare un determinato layer all'apertura)?
+https://docs.terria.io/guide/deploying/controlling-with-url-parameters/
+
+## Come posso convertire un catalogo fatto per la v7 in modo che funzioni con la v8?
+Convertire il catalogo v7 usando uno dei seguenti due metodi:
+1. l'interfaccia web https://catalog-converter.terria.io/
+1. lo script da console https://github.com/TerriaJS/catalog-converter
+
+Tenere presente che la chiave `show` permette, per ogni elemento del catalogo, di indicare se di default, una volta aggiunto al workbench, debba essere attivo (cioè visibile) oppure no.
+
+Per definire quali sono gli elementi che di default devono essere aperti nel workbench al caricamento, va usato il campo `workbench` che una volta per tutto il file json, permette di indicare gli id degli elementi da mettere nel workbench (ogni id è un elemento dell'array "workbench"); ad esempio:
+
+    "workbench": [
+      "ttjh8y",
+      "ySZw6F"
+    ],
+
+https://docs.terria.io/guide/customizing/initialization-files/
+
+## Quali campi sono usati dalla ricerca nel catalogo?
+`name`, `id` e `descrizione`
