@@ -46,6 +46,10 @@ Dovrebbero comunque funzionare ma dando all'utente una serie di messaggi di erro
 ## Che dimensione devono avere i loghi della Regione? E da dove vengono impostati nel portale?
 * logo grande = 340x60
 * logo piccolo = 50x40
+Nel file `wwwroot/config.json` tramite i campi
+* `brandBarElements` per l'interfaccia standard (PC)
+* `brandBarSmallElements` per l'interfaccia da smartphone
+i campi sono array di loghi, che verranno affiancati, ogni elemento deve essere il testo di un componente HTML.
 
 ## Come si crea il link ad un elemento del catalogo?
 Il link ad un elemento di catalogo si realizza aggiungendo, in qualsiasi posizione del catalogo, in sua vece un elemento contenente solo l'`id` dell'elemento desiderato.
@@ -108,3 +112,21 @@ https://docs.terria.io/guide/customizing/initialization-files/
 
 ## Quali campi sono usati dalla ricerca nel catalogo?
 `name`, `id` e `descrizione`
+
+## Il _region mapping_ confronta i nomi dei campi in modo _case-insensitive_?
+Si, cioè un carattere minuscolo è considerato uguale alla sua versione maiuscola, e vice versa.
+
+## Il _region mapping_ permette che diverse definizioni usino chiavi con lo stesso nome (alias)?
+No, ad esempio se la definizione di _COMUNI_ usa come chiave il campo _"ISTAT"_, non è possibile usare una chiave con lo stesso nome anche per la definizione di _PROVINCE_.
+
+## È possibile disattivare il messaggio "_Il dataset non è disponibile a questa scala_" per layer specifici del catalogo?
+Si, impostando per il layer specifico, nel catalogo, `"hideLayerAfterMinScaleDenominator": false`
+
+## È possibile mostrare il messaggio anche se si è troppo distanti?
+Si, definendo un messaggio per il layer specifico, nel catalogo, il campo `scaleZoomOut` in scaleDatasetNotVisible
+
+## Quando, con lo Strumento di Misura, si aggiunge un punto, questo viene aggiunto sempre in coda alla linea o poligono?
+Si.
+
+## Come mai nella legenda di un layer non si vedono tutti i simboli che erano stati definiti?
+I simboli della legenda devono essere tutti diversi (anche eventualmente in modo impercettibile).
