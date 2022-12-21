@@ -130,3 +130,9 @@ Si.
 
 ## Come mai nella legenda di un layer non si vedono tutti i simboli che erano stati definiti?
 I simboli della legenda devono essere tutti diversi (anche eventualmente in modo impercettibile).
+
+## Come mai se uso il comando _`clean`_ nell'url non vedo le mappe base?
+Perchè il comando _`clean`_ rimuove tutte le impostazioni definite nel file di catalogo di default e tra questi anche la definizione delle mappe base. Per ovviare a questo problema, dopo la clean va ricaricato il catalogo delle mappe base (di default o uno specifico).
+
+## Posso avere nei cataloghi più definizioni di layer con lo stesso `id`?
+Se il campo `type` del layer è lo stesso è possibile, i campi dei layer vengono fusi e, in caso di sovrapposizioni, gli ultimi sovrascrivono i precedenti. Se invece i `type` sono differenti viene sollevato errore poichè non è possibile fondere layer con stesso `id` ma `type` differente (esempio `wms` vs `esri-mapServer`).
