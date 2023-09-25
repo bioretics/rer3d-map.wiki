@@ -146,3 +146,6 @@ I passaggi, in sintesi, del calcolo dell'area 3D, sono:
 In uno spazio 3D i triangoli ottenuti hanno il vantaggio di trovarsi sempre su un piano, qualsiasi siano le coordinate.
 L'area ottenuta è maggiore (o uguale) di quella che si ottiene considerando il poligono come una figura 2D o proiettata perché si tiene conto delle diverse quote dei vertici del poligono.
 Gli unici dati necessari al calcolo sono le coordinate `(x,y,z)` dei punti che definiscono i poligoni.
+
+## Impostando il campo `attribution` di un layer di tipo `ion-imagery` nel catalogo non vedo effetti. Come devo fare?
+Il campo va impostato direttamente nell'interfaccia di _Cesium ION_ invece che nel catalogo.
