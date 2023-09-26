@@ -150,5 +150,8 @@ Gli unici dati necessari al calcolo sono le coordinate `(x,y,z)` dei punti che d
 ## Impostando il campo `attribution` di un layer di tipo `ion-imagery` nel catalogo non vedo effetti. Come devo fare?
 Il campo va impostato direttamente nell'interfaccia di _Cesium ION_ invece che nel catalogo.
 
-## Il bottone _Posizione_ sullo smartphone non da alcun effetto.
+## Perchè il bottone _Posizione_ sullo smartphone non da alcun effetto?
 La prima volta che viene usata la funzione Posizione verrà chiesto all'utente di autorizzare l'uso del GPS. Per usare _Posizione_ bisogna fornire l'autorizzazione, chiudere il browser e riaprirlo. Questa procedura è necessaria solo la prima volta che si usa la funzione.
+
+## Come posso attivare la ricerca anche tra i dati di un layer del catalogo?
+Aggiungendo alla definizione del layer nel catalogo la proprietà `nameOfCatalogItemSearchField` tramite il quale specificare il nome del campo del layer da utilizzare per la ricerca. Il campo deve essere di tipo testuale. Questa funzionalità al momento è attiva soltanto per i layer di tipo GeoJSON e WFS.
