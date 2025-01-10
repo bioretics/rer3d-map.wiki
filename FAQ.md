@@ -96,7 +96,9 @@ In `wwwroot/languages/it/languageOverrides.json`
 
 ## Dove trovo la documentazione su come controllare il portale tramite URL (es. per visualizzare un determinato layer all'apertura)?
 https://docs-v8.terria.io/guide/deploying/controlling-with-url-parameters/
+
 Segue un esempio in cui, tramite l'URL si specifica di aprire il portale in un punto preciso:
+
 https://mappe.regione.emilia-romagna.it/#start=%7B%22initSources%22%3A+%5B%7B%22initialCamera%22%3A+%7B%22lookAt%22%3A+%7B%22targetLongitude%22%3A+11.367275%2C%22targetLatitude%22%3A+44.503572%2C%22targetHeight%22%3A+0%2C%22heading%22%3A+0%2C%22pitch%22%3A+90%2C%22range%22%3A+1000%7D%7D%7D%5D%7D
 
 ## Come posso convertire un catalogo fatto per la v7 in modo che funzioni con la v8?
@@ -171,3 +173,5 @@ Si, modificando il valore di `pickSize` nel file `config.json`.
 ## Si può modificare lo spessore di default di linee e polilinee rappresentate sulla mappa?
 Si, tramite il parametro `polylineWidth` nel file `config.json`.
 
+## Come impostare quali visualizzatori di mappe presentare nel geoportale?
+Usando il parametro `mapViewers` nel file `config.json`. Tale parametro vuole un array di visualizzatori, ad esempio: `["3d", "2d"]`.
