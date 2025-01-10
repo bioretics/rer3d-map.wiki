@@ -2,7 +2,7 @@
 
 ## Dove trovo la documentazione sugli stili dei layers per il catalogo?
 Ogni tipo di layer può seguire regole differenti per la definizione degli stili. Le chiavi di queste regole sono descritte nella documentazione di ogni tipo di layer:
-https://docs.terria.io/guide/connecting-to-data/catalog-items/
+https://docs-v8.terria.io/guide/connecting-to-data/catalog-items/
 
 ### StyleTraits
 * definisce regole valide per tutti gli elementi del layer
@@ -18,11 +18,11 @@ https://docs.terria.io/guide/connecting-to-data/catalog-items/
 ### TableStyleTraits
 * usa MVT/protomaps
 * https://github.com/nf-s/protomaps.js/blob/694beec8460fffd057051e6d310cb8de32f3731d/src/compat/json_style.ts#L172
-* https://docs.terria.io/guide/connecting-to-data/customizing-data-appearance/tabular-data/
+* https://docs-v8.terria.io/guide/connecting-to-data/customizing-data-appearance/tabular-data/
 * supportato da GeoJSON, Gpx, WFS, Esri Feature Server, Csv, Sdmx, MapboxVectorStyle
 
 ### Kml/Kmz
-* https://docs.terria.io/guide/connecting-to-data/catalog-type-details/kml/
+* https://docs-v8.terria.io/guide/connecting-to-data/catalog-type-details/kml/
 * lo stile non è modificabile via catalogo
 
 ### drawingInfo
@@ -78,6 +78,9 @@ Si
 ## Come configurare le attribuzioni delle mappe base? 
 Nel catalogo (in questo caso nel catalogo delle _basemaps_), tramite la chiave `attribution`, come per qualsiasi layer.
 
+## L'ordine in cui definisco le parti del catalogo è rilevante?
+Si, l'ordine degli elementi di `initializationUrls` (nel file `config.json`) è rilevante: ogni elemento può sovrascrivere quanto impostato in quelli che lo precedono.
+
 ## Come configurare gli altri link di _scarico_, in basso a sinistra nella mappa
 Quei link puntano alla pagina `About.html` quindi il testo opportuno va inserito in essa.
 
@@ -86,13 +89,15 @@ Perchè non supporta un sistema di riferimento delle coordinate compatibile (es.
 
 ## Dove si trova la traduzione dell'interfaccia?
 In `wwwroot/languages/it/translation.json`
-Vedi anche https://docs.terria.io/guide/customizing/client-side-config/#languageconfiguration
+Vedi anche https://docs-v8.terria.io/guide/customizing/client-side-config/#languageconfiguration
 
 ## Dove si trova la traduzione di Help e Guida?
 In `wwwroot/languages/it/languageOverrides.json`
 
 ## Dove trovo la documentazione su come controllare il portale tramite URL (es. per visualizzare un determinato layer all'apertura)?
-https://docs.terria.io/guide/deploying/controlling-with-url-parameters/
+https://docs-v8.terria.io/guide/deploying/controlling-with-url-parameters/
+Segue un esempio in cui, tramite l'URL si specifica di aprire il portale in un punto preciso:
+https://mappe.regione.emilia-romagna.it/#start=%7B%22initSources%22%3A+%5B%7B%22initialCamera%22%3A+%7B%22lookAt%22%3A+%7B%22targetLongitude%22%3A+11.367275%2C%22targetLatitude%22%3A+44.503572%2C%22targetHeight%22%3A+0%2C%22heading%22%3A+0%2C%22pitch%22%3A+90%2C%22range%22%3A+1000%7D%7D%7D%5D%7D
 
 ## Come posso convertire un catalogo fatto per la v7 in modo che funzioni con la v8?
 Convertire il catalogo v7 usando uno dei seguenti due metodi:
@@ -108,7 +113,7 @@ Per definire quali sono gli elementi che di default devono essere aperti nel wor
       "ySZw6F"
     ],
 
-https://docs.terria.io/guide/customizing/initialization-files/
+https://docs-v8.terria.io/guide/customizing/initialization-files/
 
 ## Quali campi sono usati dalla ricerca nel catalogo?
 `name`, `id` e `descrizione`
@@ -155,3 +160,14 @@ La prima volta che viene usata la funzione Posizione verrà chiesto all'utente d
 
 ## Come posso attivare la ricerca anche tra i dati di un layer del catalogo?
 Aggiungendo alla definizione del layer nel catalogo la proprietà `nameOfCatalogItemSearchField` tramite il quale specificare il nome del campo del layer da utilizzare per la ricerca. Il campo deve essere di tipo testuale. Questa funzionalità al momento è attiva soltanto per i layer di tipo GeoJSON e WFS.
+
+## Che tipo di layer è il `i3s`?
+- https://proceedings.esri.com/library/userconf/proc17/tech-workshops/tw_586-221.pdf
+- https://docs-v8.terria.io/guide/connecting-to-data/catalog-type-details/i3s/
+
+## Si può modificare la dimensione della selezione del click puntuale sulla mappa per lo strumento informativo?
+Si, modificando il valore di `pickSize` nel file `config.json`.
+
+## Si può modificare lo spessore di default di linee e polilinee rappresentate sulla mappa?
+Si, tramite il parametro `polylineWidth` nel file `config.json`.
+
