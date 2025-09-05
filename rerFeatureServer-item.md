@@ -1,3 +1,6 @@
+# DEPRECATED ITEM!!
+
+
 A CatalogItem representing a layer from a custom Regione Emilia-Romagna server, built upon an ESRI ArcGIS FeatureServer.
 
 This item borns to allow a more customizable use of billboards.
