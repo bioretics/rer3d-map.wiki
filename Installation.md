@@ -1,4 +1,4 @@
-# RER3D-MAP installation
+# RER3D-MAP installation v8 (old version)
 
 **rer3d-map** runs on Linux and Windows systems.
 
