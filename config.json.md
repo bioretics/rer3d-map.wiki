@@ -1,9 +1,30 @@
 In **rer3d-map** we have added some custom properties to the original `config.json`.
 
-* `maximumLeafletZoomLevel`: the maximum zoom level for Leaflet (2D map engine), zoom level can't grow more that value.
+* `leafletMaxZoom`: (the old `maximumLeafletZoomLevel`) the maximum zoom level for Leaflet (2D map engine), zoom level can't grow more that value (default 18).
 
-* `welcomeTitle`: the title of welcome window. This window is shown at first visit to **rer3d-map** and when the user open it by the help menu.
+* `cesiumGlobeColor`: the CSS color of the globe rendered by Cesium under data layers (default blue).
 
-* `welcomeMessage`: the message shown in welcome window (see `welcomeTitle`).
+* `isPickInfoEnabledDefaultValue`: if true start with Info feature enabled (default false).
 
-* `showButtonPrimary`: if true the "primary button" in welcome window is shown and using it the user can open catalog from the welcome window (see `welcomeTitle`).
+* `whereAmIParams`: parameters to _whereAmI_ service
+    * `urlFast`: url to fast _whereAmI_ API
+    * `urlSlowButAccurate`: url to accurate _whereAmI_ API
+    * `fieldId`: feature ID field
+    * `fieldResult`: result field
+    * `fieldResultDetailed`: result detailed field.
+
+* `searchInCatalogItemInfo`: if true search also in info of catalog layers.
+
+* `coordsConverterUrl`: url to coordinates converter service.
+
+* `useElevationMeanSeaLevel`: if true elevation is intended MSL, otherwise WGS84 (default false).
+
+* `wgs84vsMeanSeaLevelRoughDiff`: if useElevationMeanSeaLevel is true, set an approximate elevation difference the models in your area. It is used when it is not possible to use a more precise (point) calculation.
+
+* `mapViewers`: list of the enabled MapViewers: 3d, 3dsmooth, 2d, cesium2d (default ["3d", "3dsmooth", "2d"]).
+
+* `pickSize`: side size for the drill pick in Cesium
+
+* `polylineWidth`: polyline width for KML and GeoJson (and derived)
+
+* `playPathCameraPitchThreshold`: maximum camera pitch (in degrees) for the play path tool (default 30°).
