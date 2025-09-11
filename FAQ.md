@@ -175,3 +175,6 @@ Si, tramite il parametro `polylineWidth` nel file `config.json`.
 
 ## Come impostare quali visualizzatori di mappe presentare nel geoportale?
 Usando il parametro `mapViewers` nel file `config.json`. Tale parametro vuole un array di visualizzatori, ad esempio: `["3d", "2d"]`.
+
+## Qual è il comando di riavvio del docker rer3d-map?
+`docker restart $(docker ps -a -q)`
