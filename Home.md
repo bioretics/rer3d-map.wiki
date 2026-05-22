@@ -1,8 +1,6 @@
 Welcome to the **rer3d-map** wiki!
 
+The pages of this wiki supplement the official documentation available at https://docs-v8.terria.io/guide/
 
-**rer3d-map** new version can be installed as Docker.
-
-**rer3d-map** custom features configuration:
-* [advanced data](https://github.com/bioretics/rer3d-map/wiki/Advanced-data)
-* [config.json](https://github.com/bioretics/rer3d-map/wiki/config.json)
+On the side, you will find the topics covered in the guide: information about configuring custom features intended for system administrators.
+A user guide is available in the Help section of each _rer3d-map_ installation.
