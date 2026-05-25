@@ -123,3 +123,37 @@ Date	                Lat	Lon	        Magn	Hydrophones
 03/09/1991 19:10:14	43.457	-128.584	224.63	3
 ```
 ![CSV with time](https://github.com/bioretics/rer3d-map/blob/db9cb62cc9a190beefb977b46ce62c461d3841f0/wwwroot/help/img/timeseries_01.jpg)
+
+If there is no a column header "date", you must specify its name in the catalog:
+```
+{
+  "type": "csv",
+  "name": "Test CSV with date",
+  "url": "test/lat_lon_date_value.csv",
+  "defaultStyle": {
+    "time": {
+      "timeColumn": "data_evento"
+    }
+  }
+}
+```
+
+You can also find other parameters useful for representing your time data:
+```
+{
+  "type": "csv",
+  "name": "Grotte",
+  "url": "https://mappegis.regione.emilia-romagna.it/archiviogis/grotte/qryVDG_Date.csv",
+  "id": "grotte-vdg",
+  "defaultStyle": {
+    "latitudeColumn":"Latitude",
+    "longitudeColumn": "Longitude",
+    "time": {
+      "idColumns":["Numero"],
+      "timeColumn": "startTime",
+      "endTimeColumn": "endTime",
+      "spreadFinishTime": false
+    }
+  }	
+}
+```
