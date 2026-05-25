@@ -1,4 +1,4 @@
-# FAQ rer3d-map v8
+# FAQ rer3d-map
 
 ## Dove trovo la documentazione sugli stili dei layers per il catalogo?
 Ogni tipo di layer può seguire regole differenti per la definizione degli stili. Le chiavi di queste regole sono descritte nella documentazione di ogni tipo di layer:
@@ -78,6 +78,9 @@ Si
 ## Come configurare le attribuzioni delle mappe base? 
 Nel catalogo (in questo caso nel catalogo delle _basemaps_), tramite la chiave `attribution`, come per qualsiasi layer.
 
+## Come configurare le attribuzioni del terreno caricato su Cesium ION?
+Può essere impostato direttamente su Cesium ION, tramite l'apposito campo "Attribution" dell'asset terreno specifico.
+
 ## L'ordine in cui definisco le parti del catalogo è rilevante?
 Si, l'ordine degli elementi di `initializationUrls` (nel file `config.json`) è rilevante: ogni elemento può sovrascrivere quanto impostato in quelli che lo precedono.
 
@@ -125,6 +128,14 @@ Si, cioè un carattere minuscolo è considerato uguale alla sua versione maiusco
 
 ## Il _region mapping_ permette che diverse definizioni usino chiavi con lo stesso nome (alias)?
 No, ad esempio se la definizione di _COMUNI_ usa come chiave il campo _"ISTAT"_, non è possibile usare una chiave con lo stesso nome anche per la definizione di _PROVINCE_.
+
+## Quali sono gli alias attualmente attivi?
+Località = LOC2011
+Censimento = SEZ2011
+Comuni (codice) = COMUNE, PRO_COM, PROCOM
+Comuni (nome) = PRO_COM_T, PROCOMT, ISTAT
+Province (codice) = COD_PROV, CODPROV
+Province (nome) = COD_PROV_T, CODPROV_T, ISTAT_PROV
 
 ## È possibile disattivare il messaggio "_Il dataset non è disponibile a questa scala_" per layer specifici del catalogo?
 Si, impostando per il layer specifico, nel catalogo, `"hideLayerAfterMinScaleDenominator": false`
@@ -178,3 +189,6 @@ Usando il parametro `mapViewers` nel file `config.json`. Tale parametro vuole un
 
 ## Qual è il comando di riavvio del docker rer3d-map?
 `docker restart $(docker ps -a -q)`
+
+## Posso fare collegamenti fra diversi file di catalogo?
+Si, ecco la documentazione: https://docs.terria.io/guide/connecting-to-data/catalog-type-details/terria-reference/
