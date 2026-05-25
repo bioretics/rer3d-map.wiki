@@ -29,12 +29,16 @@ In rer3d-map we have added some custom traits and properties to the originals an
 
 * `globeClippingEnabled`: if true, it starts with globe auto clipping planes enabled (default false).
 
+## Kml/Kmz
+
+* nameOfCatalogItemSearchField: the text field in which to search for vector layers
+
+## WMS/WFS
+
+* `useAuthentication`: if true, the catalog item tries to use the configured authentication method when calling the OGC service (default false).
+
 ## All mappable
 
 * `perProfileInfoFields`: list of visible fields by user profile.
 
 * `webServiceUrlProfileCheck`: url to the web-service that checks whether the user can see all feature info.
-
-## WMS/WFS
-
-* `useAuthentication`: if true, the catalog item tries to use the configured authentication method when calling the OGC service (default false).
